@@ -1,4 +1,4 @@
-name: Deploy nacho.althabe.com
+name: Deploy althabe.com
 
 on:
   push:

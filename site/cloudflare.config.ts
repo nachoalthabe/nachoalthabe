@@ -4,7 +4,7 @@ export default {
   worker: {
     name: "nacho-althabe",
     compatibilityDate: "2026-12-13",
-    domains: ["nacho.althabe.com"],
+    domains: ["althabe.com", "www.althabe.com"],
     observability: {
       enabled: true,
       traces: {

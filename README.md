@@ -52,7 +52,7 @@ Most of my code runs in private production repositories (1,390+ contributions he
 
 <p align="center">
   <samp>
-    <a href="https://nacho.althabe.com">nacho.althabe.com</a> ·
+    <a href="https://althabe.com">althabe.com</a> ·
     <a href="https://tech-sed.com">tech-sed.com</a> ·
     <a href="https://blog.tech-sed.com/en/">blog</a> ·
     <a href="https://www.linkedin.com/in/nachoalthabe/">linkedin</a> ·
