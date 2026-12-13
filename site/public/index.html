@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +8,16 @@
   <meta name="author" content="Nacho Althabe">
   <meta name="theme-color" content="#09101a">
   <link rel="canonical" href="https://althabe.com/">
+  <link rel="alternate" hreflang="en" href="https://althabe.com/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://althabe.com/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://althabe.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://althabe.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_AR">
   <meta property="og:title" content="Nacho Althabe — Developing dreams since 2004">
   <meta property="og:description" content="Co-Founder & CTO at TechSed. 20+ years shipping production systems across ERPs, applied AI, RWA tokenization, and GIS.">
   <meta property="og:image" content="https://althabe.com/og-card.png">
@@ -52,10 +57,39 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("theme");
-        var preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", saved || preferred);
+        var savedTheme = localStorage.getItem("theme");
+        var preferredTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme || preferredTheme);
       } catch (e) {}
+
+      function resolveLang() {
+        var supported = { en: true, es: true };
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get("lang") || "").toLowerCase().slice(0, 2);
+          if (supported[q]) return q;
+        } catch (e) {}
+        try {
+          var saved = (localStorage.getItem("lang") || "").toLowerCase().slice(0, 2);
+          if (supported[saved]) return saved;
+        } catch (e) {}
+        try {
+          var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+          for (var i = 0; i < list.length; i++) {
+            var code = String(list[i] || "").toLowerCase().split("-")[0];
+            if (supported[code]) return code;
+          }
+        } catch (e) {}
+        return "en";
+      }
+
+      var lang = resolveLang();
+      window.__INITIAL_LANG__ = lang;
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("data-lang", lang);
+      if (lang !== "en") {
+        document.documentElement.classList.add("i18n-pending");
+      }
     })();
   </script>
   <link rel="stylesheet" href="./styles.css">
@@ -65,7 +99,7 @@
 
   <div class="page">
     <header class="topbar">
-      <a class="brand" href="#top" aria-label="Nacho Althabe home">
+      <a class="brand" href="#top" aria-label="Nacho Althabe home" data-i18n-aria="brandAria">
         <svg class="brand-hex" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
           <polygon points="25,14 19.5,23.5 8.5,23.5 3,14 8.5,4.5 19.5,4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
           <circle cx="14" cy="14" r="2.4" fill="var(--accent-2)"/>
@@ -74,27 +108,35 @@
       </a>
 
       <div class="topbar-right">
-        <nav class="quick-nav" aria-label="Primary links">
-          <a href="#trajectory">Track</a>
-          <a href="#work">Work</a>
-          <a href="#connect">Connect</a>
+        <nav class="quick-nav" aria-label="Primary links" data-i18n-aria="navAria">
+          <a href="#trajectory" data-i18n="navTrack">Track</a>
+          <a href="#work" data-i18n="navWork">Work</a>
+          <a href="#connect" data-i18n="navConnect">Connect</a>
         </nav>
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-        </button>
+
+        <div class="topbar-controls">
+          <div class="lang-switch mono" role="group" aria-label="Language" data-i18n-aria="langAria">
+            <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true" title="English">EN</button>
+            <button type="button" class="lang-btn" data-lang-choice="es" aria-pressed="false" title="Español">ES</button>
+          </div>
+
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme" data-i18n-aria="themeAria" data-i18n-title="themeTitle">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="top">
-      <section class="hero" aria-label="Introduction">
+      <section class="hero" aria-label="Introduction" data-i18n-aria="heroAria">
         <div class="hero-copy">
-          <p class="eyebrow mono">
+          <p class="eyebrow mono" data-i18n-html="eyebrow">
             <span class="live-dot" aria-hidden="true"></span>
             CTO &amp; CO-FOUNDER @ <a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TECHSED</a> · ARGENTINA
           </p>
@@ -103,11 +145,11 @@
 
           <p class="motto mono">Developing dreams since 2004</p>
 
-          <p class="lead">
+          <p class="lead" data-i18n="lead1">
             Hands-on CTO and software architect shipping production systems across Argentina, Singapore, Europe, and the US — from national GIS infrastructures and Real-World Asset tokenization to ERP ecosystems and applied AI workflows.
           </p>
 
-          <p class="lead subtle">
+          <p class="lead subtle" data-i18n-html="lead2">
             Through infrastructure, data, security, APIs, and clients, I look for <strong>clarity, simplicity, and good diagrams</strong>. Still merging PRs every day.
           </p>
 
@@ -124,8 +166,8 @@
               <span>LinkedIn</span>
               <span class="arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="hex-cta" href="https://blog.tech-sed.com/en/" target="_blank" rel="noopener noreferrer">
-              <span>Writing</span>
+            <a class="hex-cta" href="https://blog.tech-sed.com/en/" data-i18n-href="blogUrl" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="ctaWriting">Writing</span>
               <span class="arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -133,9 +175,9 @@
 
         <div class="hero-constellation">
           <div class="constellation-frame">
-            <p class="constellation-hint mono">SELECT A HEX TO INSPECT</p>
+            <p class="constellation-hint mono" data-i18n="constellationHint">SELECT A HEX TO INSPECT</p>
 
-            <svg id="hex-cluster" class="hex-cluster" viewBox="0 0 340 310" role="tablist" aria-label="Domains of expertise">
+            <svg id="hex-cluster" class="hex-cluster" viewBox="0 0 340 310" role="tablist" aria-label="Domains of expertise" data-i18n-aria="clusterAria">
               <defs>
                 <linearGradient id="hex-accent" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="var(--accent)"/>
@@ -160,7 +202,6 @@
                 <line x1="131" y1="132.5" x2="135" y2="135"/>
               </g>
 
-              <!-- Satellites + Center injected cleanly with exact geometry in main.js (and fallback markup here) -->
               <g id="hex-nodes"></g>
             </svg>
 
@@ -171,7 +212,7 @@
               </div>
               <h2 class="lens-title" id="lens-title">Developing dreams since 2004</h2>
               <p class="lens-body" id="lens-body">
-                Full-stack roots, systems architecture mindset, and 1,390+ commits in the past year alone. Building durable software that solves real operational problems.
+                Full-stack roots, systems architecture mindset, and 1,390+ GitHub contributions in the past year alone. Building durable software with clarity, simplicity, and good diagrams.
               </p>
             </div>
           </div>
@@ -181,32 +222,32 @@
       <section id="trajectory" class="section">
         <div class="section-head">
           <span class="section-hex" aria-hidden="true"></span>
-          <h2 class="mono">TRAJECTORY</h2>
+          <h2 class="mono" data-i18n="secTrajectory">TRAJECTORY</h2>
           <span class="section-rule" aria-hidden="true"></span>
         </div>
 
         <ol class="ledger">
           <li class="ledger-row">
-            <span class="ledger-era mono">2023 — NOW</span>
+            <span class="ledger-era mono" data-i18n="era1">2023 — NOW</span>
             <div class="ledger-main">
-              <h3><a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TechSed</a> <span class="role">Co-Founder &amp; CTO</span></h3>
-              <p>Enterprise ERP ecosystems (Odoo), custom operational platforms, and applied AI / MCP agents built for real-world businesses and supply chains.</p>
+              <h3 data-i18n-html="era1Title"><a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TechSed</a> <span class="role">Co-Founder &amp; CTO</span></h3>
+              <p data-i18n="era1Body">Enterprise ERP ecosystems (Odoo), custom operational platforms, and applied AI / MCP agents built for real-world businesses and supply chains.</p>
             </div>
           </li>
 
           <li class="ledger-row">
             <span class="ledger-era mono">2016 — 2025</span>
             <div class="ledger-main">
-              <h3>RWA Tokenization &amp; Web3 <span class="role">CTO &amp; Lead Architect</span></h3>
-              <p>Pioneered real-world asset and Web3 systems across ticketing &amp; community (<strong>BOMBO</strong>), construction (<strong>Criptoladrillo</strong>), agriculture (<strong>Agrotoken</strong>), real estate in Singapore (<strong>Fraxtor</strong>), fine art in Singapore (<strong>Maecenas</strong>), plus <strong>Peer Mountain</strong> and <strong>DXMarkets</strong>.</p>
+              <h3 data-i18n-html="era2Title">RWA Tokenization &amp; Web3 <span class="role">CTO &amp; Lead Architect</span></h3>
+              <p data-i18n-html="era2Body">Pioneered real-world asset and Web3 systems across ticketing &amp; community (<strong>BOMBO</strong>), construction (<strong>Criptoladrillo</strong>), agriculture (<strong>Agrotoken</strong>), real estate in Singapore (<strong>Fraxtor</strong>), fine art in Singapore (<strong>Maecenas</strong>), plus <strong>Peer Mountain</strong> and <strong>DXMarkets</strong>.</p>
             </div>
           </li>
 
           <li class="ledger-row">
             <span class="ledger-era mono">2004 — 2015</span>
             <div class="ledger-main">
-              <h3>GIS, Scale &amp; Community <span class="role">Architect, Educator &amp; Maker</span></h3>
-              <p>Built national Spatial Data Infrastructures at <strong>LIFIA / UNLP</strong> (ARSAT, Ministry of Infrastructure), led enterprise migrations at <strong>GlobalLogic</strong>, taught Blockchain Architecture at <strong>Go.Elevate</strong>, and volunteer since 2016 at <strong>SorboSolidario</strong>.</p>
+              <h3 data-i18n-html="era3Title">GIS, Scale &amp; Community <span class="role">Architect, Educator &amp; Maker</span></h3>
+              <p data-i18n-html="era3Body">Built national Spatial Data Infrastructures at <strong>LIFIA / UNLP</strong> (ARSAT, Ministry of Infrastructure), led enterprise migrations at <strong>GlobalLogic</strong>, taught Blockchain Architecture at <strong>Go.Elevate</strong>, and volunteer since 2016 at <strong>SorboSolidario</strong>.</p>
             </div>
           </li>
         </ol>
@@ -215,11 +256,11 @@
       <section id="work" class="section">
         <div class="section-head">
           <span class="section-hex" aria-hidden="true"></span>
-          <h2 class="mono">ON-CHAIN &amp; PUBLIC WORK</h2>
+          <h2 class="mono" data-i18n="secWork">ON-CHAIN &amp; PUBLIC WORK</h2>
           <span class="section-rule" aria-hidden="true"></span>
         </div>
 
-        <p class="iceberg-note">
+        <p class="iceberg-note" data-i18n-html="icebergNote">
           Most of my day-to-day work lives in private production repositories (1,390+ GitHub contributions in 2026) and across 150+ projects on <a href="https://gitlab.com/nachoalthabe" target="_blank" rel="noopener noreferrer">GitLab</a>. Selected verified mainnet contracts, public code, and writing:
         </p>
 
@@ -227,10 +268,10 @@
           <article class="onchain-card">
             <div class="onchain-top">
               <span class="work-kind mono">ETHEREUM MAINNET · 2018</span>
-              <span class="chain-tag mono">VERIFIED</span>
+              <span class="chain-tag mono" data-i18n="verifiedTag">VERIFIED</span>
             </div>
-            <h3>Andy Warhol's <em>14 Small Electric Chairs</em> Auction</h3>
-            <p>Smart contract behind the world's first blockchain fine-art Dutch auction on Maecenas — 31.5% of the US$5.6M canvas (US$1.76M) settled on-chain.</p>
+            <h3 data-i18n-html="warholTitle">Andy Warhol's <em>14 Small Electric Chairs</em> Auction</h3>
+            <p data-i18n="warholBody">Smart contract behind the world's first blockchain fine-art Dutch auction on Maecenas — 31.5% of the US$5.6M canvas (US$1.76M) settled on-chain.</p>
             <div class="addr-list mono">
               <a class="addr-pill" href="https://etherscan.io/address/0xA524571c94049CeA9B0e1A23dea30dC08B5F6083#code" target="_blank" rel="noopener noreferrer">DutchAuction · 0xA524…6083 ↗</a>
               <a class="addr-pill" href="https://etherscan.io/token/0x4fBc1EdA20Cd8D1f39FCA41f646c317bcE0e13Af" target="_blank" rel="noopener noreferrer">WRHL1 · 0x4fBc…13Af ↗</a>
@@ -240,10 +281,10 @@
           <article class="onchain-card">
             <div class="onchain-top">
               <span class="work-kind mono">POLYGON MAINNET · //althabe.eth</span>
-              <span class="chain-tag mono">VERIFIED</span>
+              <span class="chain-tag mono" data-i18n="verifiedTag">VERIFIED</span>
             </div>
-            <h3>Agrotoken — Commodity Tokens &amp; PoGR</h3>
-            <p>ERC-777 grain-backed tokens, meta-transaction architecture, and Proof of Grain Reserve manager signed <code>//althabe.eth</code> in the deployed Solidity source.</p>
+            <h3 data-i18n="agroTitle">Agrotoken — Commodity Tokens &amp; PoGR</h3>
+            <p data-i18n-html="agroBody">ERC-777 grain-backed tokens, meta-transaction architecture, and Proof of Grain Reserve manager signed <code>//althabe.eth</code> in the deployed Solidity source.</p>
             <div class="addr-list mono">
               <a class="addr-pill" href="https://polygonscan.com/address/0x39533091E660cf480607aF4c4ab262be5087B71C#code" target="_blank" rel="noopener noreferrer">SOYB · 0x3953…B71C ↗</a>
               <a class="addr-pill" href="https://polygonscan.com/address/0x6b0a592f51916a2bB73d013661DcFe2254BB911a#code" target="_blank" rel="noopener noreferrer">CORB · 0x6b0a…911a ↗</a>
@@ -254,28 +295,28 @@
         </div>
 
         <div class="work-grid">
-          <a class="work-card" href="https://blog.tech-sed.com/en/livechat-odoo-apps-externas" target="_blank" rel="noopener noreferrer">
-            <span class="work-kind mono">WRITING · TECHSED BLOG</span>
-            <h3>Odoo Live Chat in external apps</h3>
-            <p>Connecting conversational support from external web apps directly into Odoo without external silos or invasive patches.</p>
+          <a class="work-card" href="https://blog.tech-sed.com/en/livechat-odoo-apps-externas" data-i18n-href="livechatUrl" target="_blank" rel="noopener noreferrer">
+            <span class="work-kind mono" data-i18n="work1Kind">WRITING · TECHSED BLOG</span>
+            <h3 data-i18n="work1Title">Odoo Live Chat in external apps</h3>
+            <p data-i18n="work1Body">Connecting conversational support from external web apps directly into Odoo without external silos or invasive patches.</p>
           </a>
 
           <a class="work-card" href="https://gitlab.com/nachoalthabe/arquitecturabc" target="_blank" rel="noopener noreferrer">
-            <span class="work-kind mono">CURRICULUM · GITLAB</span>
+            <span class="work-kind mono" data-i18n="work2Kind">CURRICULUM · GITLAB</span>
             <h3>ArquitecturaBC</h3>
-            <p>Hands-on TypeScript walkthroughs and test suites for teaching Blockchain Architecture from cryptographic primitives up.</p>
+            <p data-i18n="work2Body">Hands-on TypeScript walkthroughs and test suites for teaching Blockchain Architecture from cryptographic primitives up.</p>
           </a>
 
           <a class="work-card" href="https://etherscan.io/address/0xD9Aa02546f86be174C62b47CAAfa0FcD252Fd43f" target="_blank" rel="noopener noreferrer">
             <span class="work-kind mono">ETHEREUM · AGROTOKEN LOANS</span>
             <h3>agrotoken-loans-contract</h3>
-            <p>Upgradeable Solidity lending contract (<code>0xD9Aa…d43f</code>) for grain-collateralized loans.</p>
+            <p data-i18n-html="work3Body">Upgradeable Solidity lending contract (<code>0xD9Aa…d43f</code>) for grain-collateralized loans.</p>
           </a>
 
           <a class="work-card" href="https://github.com/tech-sed/strix_ruby" target="_blank" rel="noopener noreferrer">
             <span class="work-kind mono">OPEN SOURCE · RUBY</span>
             <h3>strix_ruby</h3>
-            <p>Ruby client library for the Strix fleet &amp; telemetry Integration API, with automatic OAuth token management and trail endpoints.</p>
+            <p data-i18n="work4Body">Ruby client library for the Strix fleet &amp; telemetry Integration API, with automatic OAuth token management and trail endpoints.</p>
           </a>
         </div>
       </section>
@@ -283,11 +324,11 @@
       <section id="connect" class="section connect-section">
         <div class="section-head">
           <span class="section-hex" aria-hidden="true"></span>
-          <h2 class="mono">CONNECT</h2>
+          <h2 class="mono" data-i18n="secConnect">CONNECT</h2>
           <span class="section-rule" aria-hidden="true"></span>
         </div>
 
-        <p class="connect-copy">
+        <p class="connect-copy" data-i18n="connectCopy">
           Building something ambitious around ERPs, applied AI, or distributed architecture? Let's talk.
         </p>
 
@@ -297,7 +338,7 @@
           <a class="social-pill mono" href="https://www.linkedin.com/in/nachoalthabe/" target="_blank" rel="noopener noreferrer">linkedin</a>
           <a class="social-pill mono" href="https://x.com/nachoalthabe" target="_blank" rel="noopener noreferrer">x</a>
           <a class="social-pill mono" href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">tech-sed.com</a>
-          <a class="social-pill mono" href="https://blog.tech-sed.com/en/" target="_blank" rel="noopener noreferrer">blog</a>
+          <a class="social-pill mono" href="https://blog.tech-sed.com/en/" data-i18n-href="blogUrl" target="_blank" rel="noopener noreferrer">blog</a>
         </div>
       </section>
     </main>

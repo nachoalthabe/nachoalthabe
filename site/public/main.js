@@ -1,73 +1,257 @@
 (function () {
   "use strict";
 
-  var DOMAINS = [
-    {
-      id: "core",
-      label: "2004",
-      sub: "→ NOW",
-      isCore: true,
-      angle: null,
-      tag: "2004 → NOW",
-      era: "20+ YEARS",
-      title: "Developing dreams since 2004",
-      body: "Full-stack roots, systems architecture mindset, and 1,390+ GitHub contributions in the past year alone. Building durable software with clarity, simplicity, and good diagrams."
+  var I18N = {
+    en: {
+      metaTitle: "Nacho Althabe — Developing dreams since 2004",
+      metaDescription: "Co-Founder & CTO at TechSed, software architect, and hands-on builder. 20+ years shipping ERPs, applied AI/MCP workflows, real-world asset tokenization, and distributed systems.",
+      brandAria: "Nacho Althabe home",
+      navAria: "Primary links",
+      navTrack: "Track",
+      navWork: "Work",
+      navConnect: "Connect",
+      langAria: "Language",
+      themeAria: "Toggle color theme",
+      themeTitle: "Toggle theme",
+      heroAria: "Introduction",
+      eyebrow: '<span class="live-dot" aria-hidden="true"></span>CTO &amp; CO-FOUNDER @ <a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TECHSED</a> · ARGENTINA',
+      lead1: "Hands-on CTO and software architect shipping production systems across Argentina, Singapore, Europe, and the US — from national GIS infrastructures and Real-World Asset tokenization to ERP ecosystems and applied AI workflows.",
+      lead2: "Through infrastructure, data, security, APIs, and clients, I look for <strong>clarity, simplicity, and good diagrams</strong>. Still merging PRs every day.",
+      ctaWriting: "Writing",
+      blogUrl: "https://blog.tech-sed.com/en/",
+      livechatUrl: "https://blog.tech-sed.com/en/livechat-odoo-apps-externas",
+      constellationHint: "SELECT A HEX TO INSPECT",
+      clusterAria: "Domains of expertise",
+      secTrajectory: "TRAJECTORY",
+      era1: "2023 — NOW",
+      era1Title: '<a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TechSed</a> <span class="role">Co-Founder &amp; CTO</span>',
+      era1Body: "Enterprise ERP ecosystems (Odoo), custom operational platforms, and applied AI / MCP agents built for real-world businesses and supply chains.",
+      era2Title: 'RWA Tokenization &amp; Web3 <span class="role">CTO &amp; Lead Architect</span>',
+      era2Body: "Pioneered real-world asset and Web3 systems across ticketing &amp; community (<strong>BOMBO</strong>), construction (<strong>Criptoladrillo</strong>), agriculture (<strong>Agrotoken</strong>), real estate in Singapore (<strong>Fraxtor</strong>), fine art in Singapore (<strong>Maecenas</strong>), plus <strong>Peer Mountain</strong> and <strong>DXMarkets</strong>.",
+      era3Title: 'GIS, Scale &amp; Community <span class="role">Architect, Educator &amp; Maker</span>',
+      era3Body: "Built national Spatial Data Infrastructures at <strong>LIFIA / UNLP</strong> (ARSAT, Ministry of Infrastructure), led enterprise migrations at <strong>GlobalLogic</strong>, taught Blockchain Architecture at <strong>Go.Elevate</strong>, and volunteer since 2016 at <strong>SorboSolidario</strong>.",
+      secWork: "ON-CHAIN & PUBLIC WORK",
+      icebergNote: 'Most of my day-to-day work lives in private production repositories (1,390+ GitHub contributions in 2026) and across 150+ projects on <a href="https://gitlab.com/nachoalthabe" target="_blank" rel="noopener noreferrer">GitLab</a>. Selected verified mainnet contracts, public code, and writing:',
+      verifiedTag: "VERIFIED",
+      warholTitle: "Andy Warhol's <em>14 Small Electric Chairs</em> Auction",
+      warholBody: "Smart contract behind the world's first blockchain fine-art Dutch auction on Maecenas — 31.5% of the US$5.6M canvas (US$1.76M) settled on-chain.",
+      agroTitle: "Agrotoken — Commodity Tokens & PoGR",
+      agroBody: "ERC-777 grain-backed tokens, meta-transaction architecture, and Proof of Grain Reserve manager signed <code>//althabe.eth</code> in the deployed Solidity source.",
+      work1Kind: "WRITING · TECHSED BLOG",
+      work1Title: "Odoo Live Chat in external apps",
+      work1Body: "Connecting conversational support from external web apps directly into Odoo without external silos or invasive patches.",
+      work2Kind: "CURRICULUM · GITLAB",
+      work2Body: "Hands-on TypeScript walkthroughs and test suites for teaching Blockchain Architecture from cryptographic primitives up.",
+      work3Body: "Upgradeable Solidity lending contract (<code>0xD9Aa…d43f</code>) for grain-collateralized loans.",
+      work4Body: "Ruby client library for the Strix fleet & telemetry Integration API, with automatic OAuth token management and trail endpoints.",
+      secConnect: "CONNECT",
+      connectCopy: "Building something ambitious around ERPs, applied AI, or distributed architecture? Let's talk.",
+      domains: [
+        {
+          id: "core",
+          label: "2004",
+          sub: "→ NOW",
+          isCore: true,
+          angle: null,
+          tag: "2004 → NOW",
+          era: "20+ YEARS",
+          title: "Developing dreams since 2004",
+          body: "Full-stack roots, systems architecture mindset, and 1,390+ GitHub contributions in the past year alone. Building durable software with clarity, simplicity, and good diagrams."
+        },
+        {
+          id: "ai",
+          label: "AI · MCP",
+          angle: -90,
+          tag: "APPLIED AI & AGENTS",
+          era: "TECHSED · NOW",
+          title: "Agents & MCP grounded in real data",
+          body: "Designing operational AI agents, OAuth-protected MCP servers, and internal builders that integrate cleanly with production ERPs and real data governance."
+        },
+        {
+          id: "erps",
+          label: "ERPs",
+          angle: -30,
+          tag: "ENTERPRISE PLATFORMS",
+          era: "TECHSED · NOW",
+          title: "Odoo ecosystems & operational software",
+          body: "Leading architecture at TechSed across Odoo modules, Ruby on Rails & TypeScript portals, invoicing, fleet control, and end-to-end business automation."
+        },
+        {
+          id: "rwa",
+          label: "RWA",
+          angle: 30,
+          tag: "REAL-WORLD ASSETS",
+          era: "2016 — 2025",
+          title: "Tokenizing physical value on mainnet",
+          body: "Authored the Ethereum Dutch auction for Andy Warhol's 14 Small Electric Chairs (Maecenas, SG), real estate at Fraxtor (SG), Polygon grain tokens & PoGR at Agrotoken (//althabe.eth), and Criptoladrillo (AR)."
+        },
+        {
+          id: "web3",
+          label: "WEB3",
+          angle: 90,
+          tag: "BLOCKCHAIN ARCHITECTURE",
+          era: "2016 — 2025",
+          title: "Smart contracts, security & teaching",
+          body: "Architected Web3 infrastructure and smart contracts across BOMBO, Peer Mountain, and DXMarkets, plus hands-on Blockchain Architecture courses for Go.Elevate and ArquitecturaBC."
+        },
+        {
+          id: "gis",
+          label: "GIS",
+          angle: 150,
+          tag: "CIVIC & SPATIAL SYSTEMS",
+          era: "2010 — 2015",
+          title: "National Spatial Data Infrastructures",
+          body: "Built public GIS platforms at LIFIA (UNLP) for ARSAT and Argentina's Ministry of Infrastructure, and authored custom JS tooling (RiaQuest) before modern frameworks took over."
+        },
+        {
+          id: "systems",
+          label: "SYSTEMS",
+          angle: 210,
+          tag: "END-TO-END CRAFT",
+          era: "ALWAYS",
+          title: "From APIs & cloud to hardware & volunteering",
+          body: "Ruby, Python, TypeScript, Solidity, Docker, and cloud ops — alongside interactive Arduino/LED art installations and 10+ years volunteering for SorboSolidario."
+        }
+      ]
     },
-    {
-      id: "ai",
-      label: "AI · MCP",
-      angle: -90,
-      tag: "APPLIED AI & AGENTS",
-      era: "TECHSED · NOW",
-      title: "Agents & MCP grounded in real data",
-      body: "Designing operational AI agents, OAuth-protected MCP servers, and internal builders that integrate cleanly with production ERPs and real data governance."
-    },
-    {
-      id: "erps",
-      label: "ERPs",
-      angle: -30,
-      tag: "ENTERPRISE PLATFORMS",
-      era: "TECHSED · NOW",
-      title: "Odoo ecosystems & operational software",
-      body: "Leading architecture at TechSed across Odoo modules, Ruby on Rails & TypeScript portals, invoicing, fleet control, and end-to-end business automation."
-    },
-    {
-      id: "rwa",
-      label: "RWA",
-      angle: 30,
-      tag: "REAL-WORLD ASSETS",
-      era: "2016 — 2025",
-      title: "Tokenizing physical value on mainnet",
-      body: "Authored the Ethereum Dutch auction for Andy Warhol's 14 Small Electric Chairs (Maecenas, SG), real estate at Fraxtor (SG), Polygon grain tokens & PoGR at Agrotoken (//althabe.eth), and Criptoladrillo (AR)."
-    },
-    {
-      id: "web3",
-      label: "WEB3",
-      angle: 90,
-      tag: "BLOCKCHAIN ARCHITECTURE",
-      era: "2016 — 2025",
-      title: "Smart contracts, security & teaching",
-      body: "Architected Web3 infrastructure and smart contracts across BOMBO, Peer Mountain, and DXMarkets, plus hands-on Blockchain Architecture courses for Go.Elevate and ArquitecturaBC."
-    },
-    {
-      id: "gis",
-      label: "GIS",
-      angle: 150,
-      tag: "CIVIC & SPATIAL SYSTEMS",
-      era: "2010 — 2015",
-      title: "National Spatial Data Infrastructures",
-      body: "Built public GIS platforms at LIFIA (UNLP) for ARSAT and Argentina's Ministry of Infrastructure, and authored custom JS tooling (RiaQuest) before modern frameworks took over."
-    },
-    {
-      id: "systems",
-      label: "SYSTEMS",
-      angle: 210,
-      tag: "END-TO-END CRAFT",
-      era: "ALWAYS",
-      title: "From APIs & cloud to hardware & volunteering",
-      body: "Ruby, Python, TypeScript, Solidity, Docker, and cloud ops — alongside interactive Arduino/LED art installations and 10+ years volunteering for SorboSolidario."
+    es: {
+      metaTitle: "Nacho Althabe — Developing dreams since 2004",
+      metaDescription: "Cofundador y CTO en TechSed, arquitecto de software y builder hands-on. Más de 20 años llevando a producción ERPs, IA aplicada / MCP, tokenización de activos reales y sistemas distribuidos.",
+      brandAria: "Inicio de Nacho Althabe",
+      navAria: "Navegación principal",
+      navTrack: "Trayectoria",
+      navWork: "Proyectos",
+      navConnect: "Contacto",
+      langAria: "Idioma",
+      themeAria: "Cambiar tema de color",
+      themeTitle: "Cambiar tema",
+      heroAria: "Introducción",
+      eyebrow: '<span class="live-dot" aria-hidden="true"></span>CTO Y COFUNDADOR @ <a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TECHSED</a> · ARGENTINA',
+      lead1: "CTO hands-on y arquitecto de software llevando sistemas a producción en Argentina, Singapur, Europa y EE. UU. — desde infraestructuras GIS nacionales y tokenización de activos reales (RWA) hasta ecosistemas ERP y flujos de IA aplicada.",
+      lead2: "A través de infraestructura, datos, seguridad, APIs y clientes, busco <strong>claridad, simplicidad y buenos diagramas</strong>. Sigo mergeando PRs todos los días.",
+      ctaWriting: "Artículos",
+      blogUrl: "https://blog.tech-sed.com/",
+      livechatUrl: "https://blog.tech-sed.com/livechat-odoo-apps-externas",
+      constellationHint: "SELECCIONÁ UN HEXÁGONO",
+      clusterAria: "Dominios de especialidad",
+      secTrajectory: "TRAYECTORIA",
+      era1: "2023 — HOY",
+      era1Title: '<a href="https://tech-sed.com" target="_blank" rel="noopener noreferrer">TechSed</a> <span class="role">Cofundador y CTO</span>',
+      era1Body: "Ecosistemas ERP empresariales (Odoo), plataformas operativas a medida y agentes de IA aplicada / MCP construidos para negocios reales y cadenas de suministro.",
+      era2Title: 'Tokenización RWA y Web3 <span class="role">CTO y Arquitecto Principal</span>',
+      era2Body: "Sistemas pioneros de activos reales y Web3 en ticketing y comunidad (<strong>BOMBO</strong>), construcción (<strong>Criptoladrillo</strong>), agro (<strong>Agrotoken</strong>), real estate en Singapur (<strong>Fraxtor</strong>), arte en Singapur (<strong>Maecenas</strong>), además de <strong>Peer Mountain</strong> y <strong>DXMarkets</strong>.",
+      era3Title: 'GIS, Escala y Comunidad <span class="role">Arquitecto, Docente y Maker</span>',
+      era3Body: "Infraestructuras Nacionales de Datos Espaciales en <strong>LIFIA / UNLP</strong> (ARSAT, Ministerio de Infraestructura), migraciones enterprise en <strong>GlobalLogic</strong>, docencia en Arquitectura Blockchain en <strong>Go.Elevate</strong> y voluntariado desde 2016 en <strong>SorboSolidario</strong>.",
+      secWork: "ON-CHAIN Y TRABAJO PÚBLICO",
+      icebergNote: 'La mayor parte de mi trabajo diario vive en repositorios privados de producción (más de 1.390 contribuciones en GitHub en 2026) y en más de 150 proyectos en <a href="https://gitlab.com/nachoalthabe" target="_blank" rel="noopener noreferrer">GitLab</a>. Selección de contratos verificados en mainnet, código público y artículos:',
+      verifiedTag: "VERIFICADO",
+      warholTitle: "Subasta de <em>14 Small Electric Chairs</em> de Andy Warhol",
+      warholBody: "Smart contract detrás de la primera subasta holandesa de arte en blockchain en Maecenas — el 31,5% de la obra valuada en US$5,6M (US$1,76M) liquidado on-chain.",
+      agroTitle: "Agrotoken — Tokens de Commodities y PoGR",
+      agroBody: "Tokens ERC-777 respaldados en granos, arquitectura de meta-transacciones y gestor de Proof of Grain Reserve firmados con <code>//althabe.eth</code> en el código Solidity desplegado.",
+      work1Kind: "ARTÍCULO · BLOG TECHSED",
+      work1Title: "Live Chat de Odoo en aplicaciones externas",
+      work1Body: "Cómo conectar el soporte conversacional de aplicaciones web externas directamente con Odoo sin silos externos ni parches invasivos.",
+      work2Kind: "PROGRAMA · GITLAB",
+      work2Body: "Guías prácticas en TypeScript y suites de tests para enseñar Arquitectura Blockchain desde primitivas criptográficas.",
+      work3Body: "Contrato Solidity actualizable (<code>0xD9Aa…d43f</code>) para préstamos colateralizados con granos.",
+      work4Body: "Cliente Ruby para la API de integración de flotas y telemetría de Strix, con gestión automática de tokens OAuth y endpoints de recorridos.",
+      secConnect: "CONTACTO",
+      connectCopy: "¿Construyendo algo ambicioso alrededor de ERPs, IA aplicada o arquitectura distribuida? Hablemos.",
+      domains: [
+        {
+          id: "core",
+          label: "2004",
+          sub: "→ HOY",
+          isCore: true,
+          angle: null,
+          tag: "2004 → HOY",
+          era: "20+ AÑOS",
+          title: "Developing dreams since 2004",
+          body: "Raíces full-stack, mentalidad de arquitectura de sistemas y más de 1.390 contribuciones en GitHub en el último año. Software durable con claridad, simplicidad y buenos diagramas."
+        },
+        {
+          id: "ai",
+          label: "IA · MCP",
+          angle: -90,
+          tag: "IA APLICADA Y AGENTES",
+          era: "TECHSED · HOY",
+          title: "Agentes y MCP sobre datos reales",
+          body: "Diseño de agentes operativos de IA, servidores MCP protegidos con OAuth y herramientas internas integradas limpiamente con ERPs en producción y gobernanza real de datos."
+        },
+        {
+          id: "erps",
+          label: "ERPs",
+          angle: -30,
+          tag: "PLATAFORMAS EMPRESARIALES",
+          era: "TECHSED · HOY",
+          title: "Ecosistemas Odoo y software operativo",
+          body: "Liderando arquitectura en TechSed sobre módulos Odoo, portales en Ruby on Rails y TypeScript, facturación, control de flotas y automatización operativa de punta a punta."
+        },
+        {
+          id: "rwa",
+          label: "RWA",
+          angle: 30,
+          tag: "ACTIVOS REALES (RWA)",
+          era: "2016 — 2025",
+          title: "Tokenizando valor físico en mainnet",
+          body: "Autor de la subasta holandesa en Ethereum de las 14 Small Electric Chairs de Andy Warhol (Maecenas, SG), real estate en Fraxtor (SG), tokens de granos y PoGR en Polygon para Agrotoken (//althabe.eth) y Criptoladrillo (AR)."
+        },
+        {
+          id: "web3",
+          label: "WEB3",
+          angle: 90,
+          tag: "ARQUITECTURA BLOCKCHAIN",
+          era: "2016 — 2025",
+          title: "Smart contracts, seguridad y docencia",
+          body: "Arquitectura Web3 y smart contracts en BOMBO, Peer Mountain y DXMarkets, además de cursos prácticos de Arquitectura Blockchain para Go.Elevate y ArquitecturaBC."
+        },
+        {
+          id: "gis",
+          label: "GIS",
+          angle: 150,
+          tag: "SISTEMAS ESPACIALES Y CÍVICOS",
+          era: "2010 — 2015",
+          title: "Infraestructuras Nacionales de Datos Espaciales",
+          body: "Plataformas GIS públicas en LIFIA (UNLP) para ARSAT y el Ministerio de Infraestructura de Argentina, y tooling JS propio (RiaQuest) antes de los frameworks modernos."
+        },
+        {
+          id: "systems",
+          label: "SISTEMAS",
+          angle: 210,
+          tag: "INGENIERÍA DE PUNTA A PUNTA",
+          era: "SIEMPRE",
+          title: "De APIs y cloud a hardware y voluntariado",
+          body: "Ruby, Python, TypeScript, Solidity, Docker y operaciones cloud — junto con instalaciones interactivas de arte con Arduino/LED y más de 10 años de voluntariado en SorboSolidario."
+        }
+      ]
     }
-  ];
+  };
+
+  function detectLang() {
+    if (window.__INITIAL_LANG__ && I18N[window.__INITIAL_LANG__]) {
+      return window.__INITIAL_LANG__;
+    }
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get("lang") || "").toLowerCase().slice(0, 2);
+      if (I18N[q]) return q;
+    } catch (e) {}
+    try {
+      var saved = (localStorage.getItem("lang") || "").toLowerCase().slice(0, 2);
+      if (I18N[saved]) return saved;
+    } catch (e) {}
+    try {
+      var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      for (var i = 0; i < list.length; i++) {
+        var code = String(list[i] || "").toLowerCase().split("-")[0];
+        if (I18N[code]) return code;
+      }
+    } catch (e) {}
+    return "en";
+  }
+
+  var currentLang = detectLang();
 
   /* 1. Theme toggle */
   var toggleBtn = document.getElementById("theme-toggle");
@@ -121,9 +305,15 @@
 
   var activeId = "core";
   var nodeEls = {};
+  var nodeTexts = {};
+
+  function getDomains() {
+    return I18N[currentLang].domains;
+  }
 
   function selectDomain(id) {
-    var item = DOMAINS.find(function (d) { return d.id === id; });
+    var domains = getDomains();
+    var item = domains.find(function (d) { return d.id === id; });
     if (!item) return;
     activeId = id;
     Object.keys(nodeEls).forEach(function (key) {
@@ -141,7 +331,7 @@
     var R = 41;
     var DIST = 84;
 
-    DOMAINS.forEach(function (d) {
+    getDomains().forEach(function (d) {
       var x = CX;
       var y = CY;
       var r = d.isCore ? R + 2 : R;
@@ -170,10 +360,12 @@
         t2.textContent = d.sub;
         g.appendChild(t1);
         g.appendChild(t2);
+        nodeTexts[d.id] = { main: t1, sub: t2 };
       } else {
         var t = svgEl("text", { x: x.toFixed(1), y: (y + 3.6).toFixed(1), "text-anchor": "middle" });
         t.textContent = d.label;
         g.appendChild(t);
+        nodeTexts[d.id] = { main: t };
       }
 
       g.addEventListener("click", function () { selectDomain(d.id); });
@@ -189,6 +381,87 @@
       nodesContainer.appendChild(g);
     });
   }
+
+  /* 2b. Bilingual i18n controller (EN / ES) */
+  var langButtons = document.querySelectorAll(".lang-btn[data-lang-choice]");
+
+  function applyLang(lang, persist) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    var dict = I18N[lang];
+
+    document.documentElement.setAttribute("lang", lang);
+    document.documentElement.setAttribute("data-lang", lang);
+    document.title = dict.metaTitle;
+
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", dict.metaDescription);
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-html");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-href]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-href");
+      if (dict[key] !== undefined) el.setAttribute("href", dict[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-title");
+      if (dict[key] !== undefined) el.setAttribute("title", dict[key]);
+    });
+
+    langButtons.forEach(function (btn) {
+      var choice = btn.getAttribute("data-lang-choice");
+      btn.setAttribute("aria-pressed", choice === lang ? "true" : "false");
+    });
+
+    dict.domains.forEach(function (d) {
+      if (nodeEls[d.id]) nodeEls[d.id].setAttribute("aria-label", d.title);
+      if (nodeTexts[d.id]) {
+        nodeTexts[d.id].main.textContent = d.label;
+        if (nodeTexts[d.id].sub && d.sub) nodeTexts[d.id].sub.textContent = d.sub;
+      }
+    });
+    selectDomain(activeId);
+
+    document.documentElement.classList.remove("i18n-pending");
+
+    if (persist) {
+      try {
+        localStorage.setItem("lang", lang);
+      } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", lang);
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      } catch (e) {}
+    }
+  }
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var choice = btn.getAttribute("data-lang-choice");
+      if (choice && choice !== currentLang) {
+        applyLang(choice, true);
+      }
+    });
+  });
+
+  applyLang(currentLang, false);
 
   /* 3. 3D Hexagonal Aperture Field over Black Abyss with Volumetric Blue Light & Mist */
   var canvas = document.getElementById("hex-field");
