@@ -1,0 +1,14 @@
+{
+  "name": "nacho-althabe",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "cf": "^1.1.0",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "deploy": "cf deploy public --profile personal",
+    "dev": "cf dev",
+    "build": "cf build"
+  }
+}
