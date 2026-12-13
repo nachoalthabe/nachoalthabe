@@ -19,7 +19,7 @@ Over 20 years shipping production systems across Argentina, Singapore, Europe, a
 | Era | Focus | Highlights |
 | :--- | :--- | :--- |
 | **Now** | Applied AI, ERPs & Platforms | **TechSed** (Co-Founder & CTO) |
-| **2016&#8209;2025** | RWA Tokenization & Web3 | **Criptoladrillo** (CTO) · **Agrotoken** (Backend Architect) · **Fraxtor** (Tech Lead, SG) · **Maecenas** (Interim CTO, SG) · **Peer Mountain** · **DXMarkets** |
+| **2016&#8209;2025** | RWA Tokenization & Web3 | **BOMBO** (Blockchain Architect) · **Criptoladrillo** (CTO) · **Agrotoken** (Backend Architect) · **Fraxtor** (Tech Lead, SG) · **Maecenas** (Interim CTO, SG) · **Peer Mountain** · **DXMarkets** |
 | **2004&#8209;2015** | Civic GIS, Scale & Foundations | **LIFIA / UNLP** (ARSAT & national GIS IDEs) · **GlobalLogic** · **Go.Elevate** (Blockchain Educator) · **SorboSolidario** (Volunteer since 2016) |
 
 ---
@@ -40,7 +40,7 @@ Most of my code runs in private production repositories (1,390+ contributions he
 - **Agrotoken — Grain-Backed Tokens & Proof of Grain Reserve** *(Polygon, signed `//althabe.eth`)* — ERC-777 commodity tokens & PoGR contracts: `SOYB` [`0x3953…B71C`](https://polygonscan.com/address/0x39533091E660cf480607aF4c4ab262be5087B71C#code) · `CORB` [`0x6b0a…911a`](https://polygonscan.com/address/0x6b0a592f51916a2bB73d013661DcFe2254BB911a#code) · `WHEB` [`0xCB52…37DE`](https://polygonscan.com/address/0xCB528D9d92e5A0A5b09125708b7258d317b437DE#code) · `PoGRManager` [`0x814a…48A2`](https://polygonscan.com/address/0x814ab6Fe6f0Eb664775Ad813C250b77F3fEB48A2#code)
 - **[agrotoken-loans-contract](https://github.com/agrotoken-io/agrotoken-loans-contract)** *(Ethereum)* — Commodity-collateralized lending contract ([`0xD9Aa…d43f`](https://etherscan.io/address/0xD9Aa02546f86be174C62b47CAAfa0FcD252Fd43f))
 - **[ArquitecturaBC](https://gitlab.com/nachoalthabe/arquitecturabc)** — Hands-on TypeScript curriculum and test suite on Blockchain Architecture
-- **[tech-sed/whatsapp-cloud-inbox](https://github.com/tech-sed/whatsapp-cloud-inbox)** & **[strix_ruby](https://github.com/tech-sed/strix_ruby)** — Open-source tools from the TechSed team
+- **[tech-sed/strix_ruby](https://github.com/tech-sed/strix_ruby)** — Ruby client library for the Strix fleet & telemetry Integration API (OAuth token refresh, assets, and trail endpoints)
 
 ### Latest Writing
 

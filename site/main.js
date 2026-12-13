@@ -45,9 +45,9 @@
       label: "WEB3",
       angle: 90,
       tag: "BLOCKCHAIN ARCHITECTURE",
-      era: "2016 — NOW",
+      era: "2016 — 2025",
       title: "Smart contracts, security & teaching",
-      body: "Blockchain Architect at BOMBO, earlier work at Peer Mountain and DXMarkets, plus hands-on curriculum author for Go.Elevate and ArquitecturaBC."
+      body: "Architected Web3 infrastructure and smart contracts across BOMBO, Peer Mountain, and DXMarkets, plus hands-on Blockchain Architecture courses for Go.Elevate and ArquitecturaBC."
     },
     {
       id: "gis",
