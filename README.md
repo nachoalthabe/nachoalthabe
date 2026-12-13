@@ -18,9 +18,9 @@ Over 20 years shipping production systems across Argentina, Singapore, Europe, a
 
 | Era | Focus | Highlights |
 | :--- | :--- | :--- |
-| **Now** | Applied AI, ERPs & Platforms | **TechSed** (Co-Founder & CTO) · **BOMBO** (Blockchain Architect) |
-| **2016–2025** | RWA Tokenization & Web3 | **Criptoladrillo** (CTO) · **Agrotoken** (Backend Architect) · **Fraxtor** (Tech Lead, SG) · **Maecenas** (Interim CTO, SG) · **Peer Mountain** · **DXMarkets** |
-| **2004–2015** | Civic GIS, Scale & Foundations | **LIFIA / UNLP** (ARSAT & national GIS IDEs) · **GlobalLogic** · **Go.Elevate** (Blockchain Educator) · **SorboSolidario** (Volunteer since 2016) |
+| **Now** | Applied AI, ERPs & Platforms | **TechSed** (Co-Founder & CTO) |
+| **2016&#8209;2025** | RWA Tokenization & Web3 | **Criptoladrillo** (CTO) · **Agrotoken** (Backend Architect) · **Fraxtor** (Tech Lead, SG) · **Maecenas** (Interim CTO, SG) · **Peer Mountain** · **DXMarkets** |
+| **2004&#8209;2015** | Civic GIS, Scale & Foundations | **LIFIA / UNLP** (ARSAT & national GIS IDEs) · **GlobalLogic** · **Go.Elevate** (Blockchain Educator) · **SorboSolidario** (Volunteer since 2016) |
 
 ---
 
